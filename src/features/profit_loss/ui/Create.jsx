@@ -180,10 +180,17 @@ const Create = () => {
                                 type="file"
                                 label="Lampiran"
                                 name="file"
+                                marginBot="mb-0"
                                 onChange={handleFileChange}
                                 placeholder="Lampiran"
                                 isRequired
                             />
+                            <p className="mt-2 text-xs text-gray-500 italic">
+                                <span className="font-semibold not-italic text-red-500">
+                                    * Catatan:
+                                </span>{" "}
+                                File lampiran berupa PDF atau gambar.
+                            </p>
                         </div>
                     </div>
 
