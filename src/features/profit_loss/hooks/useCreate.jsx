@@ -37,7 +37,7 @@ export const useCreate = () => {
         (_, i) => ({
             value: startYear + i,
             label: (startYear + i).toString(),
-        })
+        }),
     );
 
     const fetchData = async () => {
@@ -100,9 +100,18 @@ export const useCreate = () => {
 
     const handleSubmit = async (e) => {
         if (e && e.preventDefault) e.preventDefault();
+        const monthNumber = Number(mounth?.id);
+        if (
+            !Number.isInteger(monthNumber) ||
+            monthNumber < 1 ||
+            monthNumber > 12
+        ) {
+            ToastNotification.error("Bulan tidak valid, pilih ulang bulan");
+            return;
+        }
         const formData = new FormData();
         if (mounth?.name)
-            formData.append("month", mounth.id.toString().padStart(2, "0"));
+            formData.append("month", String(monthNumber).padStart(2, "0"));
         if (year?.id) formData.append("year", year.id);
         if (data?.pnl) formData.append("pnl", data.pnl);
         if (data?.persentase) formData.append("persentase", data.persentase);
@@ -111,13 +120,13 @@ export const useCreate = () => {
             setSubmitting(true);
             const respon = await profitLossService.create(formData);
             ToastNotification.success(
-                respon.message || "Profit & Loss berhasil dibuat"
+                respon.message || "Profit & Loss berhasil dibuat",
             );
             setShowConfirm(false);
             setTimeout(() => navigate("/profit-loss"), 1000);
         } catch (err) {
             ToastNotification.error(
-                err.message || "Gagal membuat Profit & Loss"
+                err.message || "Gagal membuat Profit & Loss",
             );
         } finally {
             setSubmitting(false);
