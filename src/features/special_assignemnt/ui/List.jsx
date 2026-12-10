@@ -62,6 +62,7 @@ const Index = () => {
         navigate(`/master-kpi/special-assignment/${id}/edit`);
     };
     const handleDetail = (id) => {
+        localStorage.removeItem("specialAssignmentTable");
         navigate(`/master-kpi/special-assignment/${id}/detail`);
     };
     return (
