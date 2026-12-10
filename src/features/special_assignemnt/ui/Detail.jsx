@@ -82,6 +82,10 @@ const Detail = () => {
     }));
 
     const handleNilai = (specialAssigmentDetailId) => {
+        localStorage.setItem(
+            "specialAssignmentTable",
+            JSON.stringify({ page, length }),
+        );
         navigate(`${specialAssigmentDetailId}/assignment_detail`);
     };
 

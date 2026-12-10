@@ -4,13 +4,16 @@ import { useNavigate, useParams } from "react-router-dom";
 import { branchDropdown } from "../../dropdown/listDropdown";
 
 export const useDetailList = (id) => {
+    const saved = JSON.parse(
+        localStorage.getItem("specialAssignmentTable") || "{}",
+    );
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [data, setData] = useState({});
     const [list, setList] = useState([]);
-    const [page, setPage] = useState(0);
+    const [page, setPage] = useState(saved.page || 0);
     const [length, setLength] = useState(10);
-    const [totalRecords, setTotalRecords] = useState(0);
+    const [totalRecords, setTotalRecords] = useState(saved.length || 0);
     const [searchQuery, setSearchQuery] = useState("");
     const [delayedQuery, setDelayedQuery] = useState("");
     const [sortField, setSortField] = useState("id");
@@ -22,7 +25,7 @@ export const useDetailList = (id) => {
         page,
         delayedQuery,
         sortField,
-        sortDirection
+        sortDirection,
     ) => {
         setLoading(true);
         setError(null);
@@ -35,7 +38,7 @@ export const useDetailList = (id) => {
                 page,
                 sortField,
                 sortDirection,
-                id
+                id,
             );
             setList(respon.data);
             setTotalRecords(respon.recordsFiltered);
@@ -84,7 +87,7 @@ export const useDetailList = (id) => {
 
     const loadBranchOptions = createLoadOptions(
         branchDropdown.getAll,
-        "branch"
+        "branch",
     );
     const handleBranchChange = (selectedOptions) => {
         const updated = Array.isArray(selectedOptions)
